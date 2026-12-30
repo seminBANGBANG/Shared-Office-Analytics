@@ -33,6 +33,7 @@ def font_path(weight):
 
 def prepare_fonts(tmp):
     source=Path(__file__).read_text(encoding="utf-8") + "".join(chr(i) for i in range(32,127))+"≤≥−×Δ·•→←"
+    source += Path(__file__).with_name("build_team_pdf.py").read_text(encoding="utf-8")
     for k,w in [("R","Regular"),("B","Bold")]:
         p=font_path(w); f=TTFont(str(p),fontNumber=1 if p.suffix==".ttc" else -1)
         if "fvar" in f:
@@ -199,7 +200,7 @@ def presentation(out,m):
     p.text(72,64,"DATA ANALYTICS  /  CASE STUDY",20,AQUA,True)
     p.text(70,151,"공유오피스\n고객 행동 분석",62,WHITE,True,width=815,lead=82)
     p.text(74,332,"프로모션 의사결정 최적화",45,WHITE,True)
-    p.text(76,432,"고객 행동 군집화와 운영 의사결정",26,LIGHT,width=760)
+    p.text(76,432,"개인 분석  /  고객 행동 군집화와 운영 의사결정",26,LIGHT,width=760)
     p.line(76,553,830,553,"#455370")
     p.text(76,577,"방세민",26,WHITE,True)
     p.text(76,620,"데이터 분석 부트캠프  /  팀 프로젝트",20,LIGHT)
@@ -290,14 +291,14 @@ def presentation(out,m):
     p.foot(5,T,note="각 분기의 두 성분을 평균 재실시간 순서로 해석했습니다. 공분산 구조별 우위를 별도로 주장하지 않습니다.")
 
     # 6: candidate decision, qualitative historical evidence only.
-    p=P(d,1280,720);p.head("성능 점수보다 필요한 행동 유형이 우선이었다","개인 담당: 관측 단위, 피처, 알고리즘 비교로 후보를 좁히고 최종 선택 기준을 제안")
+    p=P(d,1280,720);p.head("분리도와 안정성을 검토한 뒤 행동 유형을 선택했다","개인 담당: 관측 단위, 피처, 알고리즘 비교로 후보를 좁히고 최종 선택 기준을 제안")
     p.text(66,169,"후보 설계",20,BLUE,True)
     p.text(423,169,"비교 과정에서 확인한 특성",20,BLUE,True)
     p.text(1031,169,"판단",20,BLUE,True)
     for j,(a,b,c1) in enumerate([
         ("통합 3군집","간결하고 안정적인 대안 · 반복 단시간 분리 부족","대안"),
         ("조건부 4군집","단회·반복을 먼저 구분 · 반복 단시간 독립 해석","채택"),
-        ("통합 5군집","세분화 가능 · 고빈도 그룹과 안정성 추가 검토","보류")]):
+        ("통합 5군집","분리도 우수 · 일부 재표집에서 배정 불안정","보류")]):
         y=210+j*92
         p.rect(64,y,1152,80,PALE if j==1 else PAPER)
         if j==1:p.rect(64,y,5,80,BLUE)
@@ -440,7 +441,7 @@ def report(out,m):
     for i,(lab,desc) in enumerate([
         ("단위 재검토","방문일과 세션 기반 피처 비교"),
         ("대안 탐색","K-means, GMM, K-medoids 및 변환·군집 수 비교"),
-        ("피처 검토","학습 구간의 순위 상관과 중복 축소 후보의 분리도를 검토")]):
+        ("피처 검토","순위 상관과 중복 축소를 검토하고 달력 변수는 해석에 활용")]):
         y=224+i*65
         p.dot(63,y+12,4,BLUE)
         if i<2:p.line(63,y+18,63,y+64,RULE,2)
@@ -450,7 +451,7 @@ def report(out,m):
     for i,(lab,desc) in enumerate([
         ("통합 3군집","간결하고 안정적인 대안이나 반복 단시간 분리 부족"),
         ("조건부 4군집","반복 단시간 독립 해석 가능 · 팀 채택"),
-        ("통합 5군집","더 세분화되나 고빈도 그룹과 안정성 추가 검토")]):
+        ("통합 5군집","분리도는 높았으나 일부 재표집에서 배정 불안정")]):
         y=465+i*69
         p.rect(55,y,684,65,PALE if i==1 else WHITE)
         p.text(70,y+12,lab,18,BLUE if i==1 else INK,True,width=180)
@@ -498,7 +499,7 @@ def report(out,m):
     p=P(d,W,H);p.rh("합성 예제의 유형 구분 비교",5,"별도 생성한 후속 구간 · 실제 기업 데이터 또는 실제 모델 성능이 아님")
     p.rect(55,187,684,95,PALE)
     p.text(72,200,"통합 군집과 조건부 군집은 무엇이 다른가?",20,BLUE,True)
-    p.para(72,238,"실제 후보 비교와 별개로, 두 가지 4군집 모델에 같은 합성 사례를 적용했습니다.",650,15)
+    p.para(72,238,"노트북 후반의 보조 구현으로 두 가지 4군집 모델을 비교했습니다.",650,15)
     chart_partitions(p,m,55,301,684,560,large=False)
     p.line(55,882,739,882,RULE)
     p.text(55,900,f"혼합 군집: 통합 {m['mixed_baseline']}개  /  조건부 {m['mixed_type']}개",23,BLUE,True)
@@ -509,8 +510,8 @@ def report(out,m):
     p.text(72,195,"합성 데이터 결과",18,BLUE,True)
     p.text(72,226,"원본 성능을 대체하지 않으며 실제 모델 채택의 근거로 사용하지 않습니다.",15,MUTED,width=650)
     for idx,(title,k,caption) in enumerate([
-        ("검증 구간 Silhouette","Silhouette","합성 예제에서 두 모델의 분리도를 동일 특성 공간에서 비교했습니다."),
-        ("재표집 평균 ARI","mean ARI","학습 표본 80% 및 초기화 시드를 바꾼 20회 비교 결과입니다.")]):
+        ("검증 구간 Silhouette","Silhouette","보고서용 비교는 로그 변환한 세션 수·평균·변동폭을 표준화했습니다."),
+        ("재표집 평균 ARI","mean ARI","전체 학습 표본의 80%를 20회 재표집했습니다. 후보 탐색과 별도입니다.")]):
         y=289+idx*246
         p.text(55,y,title,21,bold=True)
         for j,(name,key,color) in enumerate([("K-means","baseline",MID),("조건부 GMM","type",BLUE)]):

@@ -19,4 +19,4 @@ data/
 !/docs/project.json
 *.html
 !/assets/decision-dashboard.png
-!/deliverables/team-presentation.html
+!/deliverables/team-presentation.pdf

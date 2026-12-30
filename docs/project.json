@@ -30,7 +30,7 @@
     "visual": "assets/segments.png",
     "case": "docs/case.md",
     "dashboard": "assets/decision-dashboard.png",
-    "team_presentation": "deliverables/team-presentation.html"
+    "team_presentation": "deliverables/team-presentation.pdf"
   },
   "sections": [
     [
