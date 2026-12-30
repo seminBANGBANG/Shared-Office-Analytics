@@ -4,7 +4,8 @@
 
 방문일만으로 구분하기 어려운 반복 이용을 세션 단위로 분석하고, 고객 유형과 안내 시점에 따라 운영 전략을 제안했습니다.
 
-방세민 · 데이터 분석 부트캠프 팀 프로젝트 · 개인 담당은 행동 피처 설계와 고객 군집화  
+방세민 · 데이터 분석 부트캠프 팀 프로젝트 · 개인 담당은 행동 피처 설계와 고객 군집화
+
 Python · pandas · scikit-learn · 조건부 GMM · 시간 분리 검증
 
 [발표자료 (9장)](deliverables/presentation.pdf) · [분석보고서 (6쪽)](deliverables/analysis-report.pdf) · [개인 분석 노트북](analysis/customer_segmentation.ipynb) · [상세 사례](docs/case.md)
