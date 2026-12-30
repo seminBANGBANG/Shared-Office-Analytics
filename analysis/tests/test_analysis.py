@@ -1,4 +1,5 @@
 import unittest
+import numpy as np
 import pandas as pd
 from src.synthetic_data import generate
 from src.features import features, split
@@ -33,6 +34,24 @@ class AnalysisTest(unittest.TestCase):
         self.assertAlmostEqual(scaler.mean_[0], expected)
         predict(models, self.later.assign(mean=100))
         self.assertAlmostEqual(scaler.mean_[0], expected)
+
+    def test_training_only_and_disjoint_cases(self):
+        groups = [self.train, self.valid, self.later]
+        self.assertTrue(pd.concat(groups).index.is_unique)
+        self.assertEqual(sum(map(len, groups)), len(self.roster))
+        models = fit(self.train)
+        active = self.train[self.train["count"] > 0]
+        from src.segmentation import space
+        np.testing.assert_allclose(models["baseline"][0].mean_, space(active).mean())
+        columns, scaler, model, _ = models["R"]
+        repeated = np.log1p(active.loc[active["count"] > 1, columns])
+        np.testing.assert_allclose(scaler.center_, repeated.median())
+        np.testing.assert_allclose(scaler.scale_, repeated.quantile(.75) - repeated.quantile(.25))
+        before = model.means_.copy()
+        predict(models, self.valid.assign(mean=200))
+        np.testing.assert_array_equal(model.means_, before)
+        self.assertEqual(model.random_state, 73)
+        self.assertEqual(models["baseline"][1].random_state, 73)
 
     def test_review(self):
         models = fit(self.train)

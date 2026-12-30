@@ -17,3 +17,6 @@ data/
 !/deliverables/analysis-report.pdf
 !/assets/segments.png
 !/docs/project.json
+*.html
+!/assets/decision-dashboard.png
+!/deliverables/team-presentation.html
