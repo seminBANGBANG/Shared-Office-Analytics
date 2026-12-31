@@ -1,1 +1,0 @@
-"""Independent synthetic session analysis."""

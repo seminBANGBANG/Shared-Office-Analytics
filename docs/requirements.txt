@@ -1,2 +1,0 @@
-pymupdf==2.3
-fonttools==4.69.1
