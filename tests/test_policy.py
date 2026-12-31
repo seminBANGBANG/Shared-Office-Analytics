@@ -10,7 +10,7 @@ class PolicyTests(unittest.TestCase):
     def setUp(self):
         self.frame = pd.DataFrame({
             'user_uuid': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
-            'trial_date': pd.Timestamp('2050-01-01'),
+            'trial_date': pd.Timestamp('2023-01-01'),
             'day': [1, 1, 1, 2, 2, 3, 3],
             'rule': [True, True, False, False, True, False, False],
             'target': [1, 0, 1, np.nan, 1, 1, 0],

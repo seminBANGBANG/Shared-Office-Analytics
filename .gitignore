@@ -23,15 +23,11 @@ results/
 !/deliverables/team-presentation.pdf
 !/docs/images/code-cell.png
 !/docs/images/data-quality.png
-!/docs/images/decision-dashboard.png
+!/docs/images/team-conclusion.png
 !/docs/images/segment-choice.png
 !/notebooks/00_data_quality.ipynb
 !/notebooks/01_data_integration.ipynb
 !/notebooks/02_customer_segmentation.ipynb
 !/notebooks/03_policy_comparison.ipynb
 !/notebooks/04_ab_test_design.ipynb
-!/original/00_data_quality.ipynb
-!/original/01_data_integration.ipynb
-!/original/02_clustering_comparison.ipynb
-!/original/03_policy_comparison.ipynb
-!/original/04_ab_test_design.ipynb
+!/original/**/*.ipynb
