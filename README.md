@@ -75,6 +75,7 @@
 | [02 고객 세분화](notebooks/02_customer_segmentation.ipynb) | [10-6](original/10-6_clustering_algorithm_comparison.ipynb), [11-15](original/11-15_project_closure.ipynb) | K-means·GMM 비교, 실루엣과 재표집 ARI 평가 |
 | [03 동일 인원 조건의 규칙·모델 비교](notebooks/03_policy_comparison.ipynb) | [11-2](original/11-2_revisit_model_and_policy.ipynb) | 시간 기준 분할, 용량 제약 평가, 날짜 단위 부트스트랩 |
 | [04 재방문 안내 A/B 테스트 설계](notebooks/04_ab_test_design.ipynb) | [11-7](original/11-7_AB_test_design.ipynb) | 표본 크기 산정, 층화 배정, ITT와 결측 민감도 |
+| [단순 규칙과 조건부 GMM 비교 코드](src/segment_baseline.py)<br>발표 이후 | | 학습 연도 기준의 규칙 산정, 재표집 일치도, 날짜 단위 예측 오차 비교 |
 
 [![조건부 GMM 학습 코드와 3군집과의 교차표](docs/images/code-cell.png)](notebooks/02_customer_segmentation.ipynb)
 
@@ -98,7 +99,7 @@
 deliverables/   팀 발표자료, 개인 분석자료
 notebooks/      핵심 분석 정리본
 original/       프로젝트 기간의 전체 노트북
-src/, tests/    일별 선별 함수와 테스트
+src/, tests/    일별 선별 함수, 단순 규칙·GMM 비교 코드, 테스트
 docs/           상세 사례
 ```
 
